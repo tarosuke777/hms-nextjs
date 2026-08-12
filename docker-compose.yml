@@ -1,0 +1,20 @@
+services:
+  hms-nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hms-nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      # ホストPCで動いている Spring Boot を参照
+      - HMS_SPRING_BOOT_URL=http://hms-ap:8080/api
+    # Linux環境でも host.docker.internal を有効にする設定
+    networks:
+      - home_network
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+networks:
+  home_network:
+    external: true
