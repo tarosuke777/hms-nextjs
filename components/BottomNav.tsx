@@ -38,7 +38,7 @@ function BookIcon({ className }: { className?: string }) {
   );
 }
 
-function VideoIcon({ className }: { className?: string }) {
+function MovieIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
@@ -84,7 +84,7 @@ export default function BottomNav() {
   const navItems = [
     { label: "ホーム", href: "/dashboard", icon: HomeIcon },
     { label: "本", href: "/books", icon: BookIcon },
-    { label: "動画", href: "/videos", icon: VideoIcon },
+    { label: "動画", href: "/movies", icon: MovieIcon },
     { label: "トレーニング", href: "/training", icon: DumbbellIcon },
   ];
 
