@@ -13,8 +13,6 @@ services:
     networks:
       - home_network
     restart: always
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
 networks:
   home_network:
     external: true
