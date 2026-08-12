@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { bffFetch } from '@/lib/bff-client';
 
 export async function POST(request: Request) {
   const body = await request.json();
 
-  // SpringBootのAPIへ転送
-  const res = await fetch('https://hms.home.arpa/api/auth/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  const res = await bffFetch('/auth/login', {
+  method: 'POST',
+    // headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
 
