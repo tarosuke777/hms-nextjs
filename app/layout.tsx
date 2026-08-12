@@ -1,6 +1,7 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import BottomNav from '@/components/BottomNav';
 
 export const metadata: Metadata = {
   title: 'モバイル管理ポータル',
@@ -28,7 +29,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body>{children}</body>
+      <body className="min-h-screen bg-gray-50 pb-16 antialiased dark:bg-gray-950">
+        <main>{children}</main>
+        <BottomNav />
+      </body>
     </html>
   );
 }
