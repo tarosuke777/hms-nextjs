@@ -77,7 +77,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   // ログイン画面などの認証前ページでは非表示
-  if (pathname === "/login") {
+  if (pathname === "/login" || pathname.startsWith("/pc")) {
     return null;
   }
 

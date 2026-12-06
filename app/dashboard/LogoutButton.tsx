@@ -2,13 +2,17 @@
 
 import { useRouter } from 'next/navigation';
 
-export default function LogoutButton() {
+export default function LogoutButton({
+  redirectTo = '/login',
+}: {
+  redirectTo?: string;
+}) {
   const router = useRouter();
 
   const handleLogout = async () => {
     // Next.js のログアウト API (Cookie削除) を実行
     await fetch('/api/auth/logout', { method: 'POST' });
-    router.push('/login');
+    router.push(redirectTo);
     router.refresh();
   };
 
