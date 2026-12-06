@@ -1,44 +1,17 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useLogin } from '@/hooks/useLogin';
 
 export default function LoginPage() {
-  const router = useRouter();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setErrorMsg('');
-
-    try {
-      // Next.js (BFF) のログイン API を呼び出し
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'ログインに失敗しました');
-      }
-
-      // 認証成功時、ダッシュボードへ遷移
-      router.push('/dashboard');
-      router.refresh();
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : '通信エラーが発生しました',
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const {
+    username,
+    setUsername,
+    password,
+    setPassword,
+    errorMsg,
+    loading,
+    handleSubmit,
+  } = useLogin('/dashboard');
 
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-12 bg-slate-50">
