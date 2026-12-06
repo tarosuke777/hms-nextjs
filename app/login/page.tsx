@@ -31,10 +31,8 @@ export default function LoginPage() {
       // 認証成功時、ダッシュボードへ遷移
       router.push('/dashboard');
       router.refresh();
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : '通信エラーが発生しました',
-      );
+    } catch (err: any) {
+      setErrorMsg(err.message || '通信エラーが発生しました');
     } finally {
       setLoading(false);
     }

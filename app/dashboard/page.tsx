@@ -1,4 +1,4 @@
-import LogoutButton from './LogoutButton';
+import LogoutButton from '@/components/LogoutButton';
 
 export default async function DashboardPage() {
   return (
