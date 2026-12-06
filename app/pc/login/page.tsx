@@ -1,43 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useLogin } from '@/hooks/useLogin';
 
 export default function PcLoginPage() {
-  const router = useRouter();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setErrorMsg('');
-
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'ログインに失敗しました');
-      }
-
-      router.push('/pc/dashboard');
-      router.refresh();
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : '通信エラーが発生しました',
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const {
+    username,
+    setUsername,
+    password,
+    setPassword,
+    errorMsg,
+    loading,
+    handleSubmit,
+  } = useLogin('/pc/dashboard');
 
   return (
     <div className="grid min-h-screen bg-white md:grid-cols-2">
