@@ -1,6 +1,5 @@
 import { bffFetch } from '@/lib/bff-client';
 import { redirect } from 'next/navigation';
-import LogoutButton from '@/app/dashboard/LogoutButton';
 import BookList, { BookData } from './BookList';
 
 export default async function BooksPage() {

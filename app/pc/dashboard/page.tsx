@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import LogoutButton from '@/app/dashboard/LogoutButton';
+import LogoutButton from '@/components/LogoutButton';
 
 const sections = [
   {
