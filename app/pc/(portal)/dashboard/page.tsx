@@ -15,6 +15,13 @@ const sections = [
     label: '動画を開く',
     badge: 'VIDEOS',
   },
+  {
+    title: 'トレーニング',
+    description: 'トレーニングメニューと実績を管理できます。',
+    href: '/pc/trainings',
+    label: 'トレーニングを管理',
+    badge: 'TRAINING',
+  },
 ];
 
 export default function PcDashboardPage() {
@@ -33,7 +40,7 @@ export default function PcDashboardPage() {
       <section aria-label="管理メニュー">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold">コンテンツ管理</h2>
-          <span className="text-xs text-slate-400">4 メニュー</span>
+          <span className="text-xs text-slate-400">5 メニュー</span>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {sections.map((section) => (
