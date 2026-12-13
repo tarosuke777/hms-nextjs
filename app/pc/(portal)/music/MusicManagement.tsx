@@ -24,6 +24,7 @@ export interface MusicData {
 interface MusicManagementProps {
   initialMusic: MusicData[];
   artists: ArtistOption[];
+  initialArtistFilter: string;
 }
 
 const inputClass =
@@ -32,6 +33,7 @@ const inputClass =
 export default function MusicManagement({
   initialMusic,
   artists,
+  initialArtistFilter,
 }: MusicManagementProps) {
   const router = useRouter();
   const [selectedMusic, setSelectedMusic] = useState<MusicData | null>(null);
@@ -43,6 +45,7 @@ export default function MusicManagement({
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [artistFilter, setArtistFilter] = useState(initialArtistFilter);
   const artistNames = new Map(artists.map((artist) => [artist.id, artist.name]));
 
   const startCreate = () => {
@@ -178,6 +181,16 @@ export default function MusicManagement({
     return artistNames.get(id) ?? `不明 (#${id})`;
   };
 
+  const handleArtistFilterChange = (value: string) => {
+    setArtistFilter(value);
+    setSelectedMusic(null);
+    setError('');
+    router.replace(
+      value ? `/pc/music?artistId=${encodeURIComponent(value)}` : '/pc/music',
+      { scroll: false },
+    );
+  };
+
   return (
     <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)] gap-6">
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -186,13 +199,39 @@ export default function MusicManagement({
             <h2 className="text-lg font-semibold">音楽一覧</h2>
             <p className="mt-1 text-sm text-slate-500">{initialMusic.length} 件</p>
           </div>
-          <button
-            type="button"
-            onClick={startCreate}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-          >
-            登録
-          </button>
+          <div className="flex items-center gap-3">
+            <label className="text-sm font-medium text-slate-700">
+              アーティスト
+              <select
+                value={artistFilter}
+                disabled={isCreating || isEditing}
+                onChange={(event) =>
+                  handleArtistFilterChange(event.target.value)
+                }
+                className="ml-2 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:bg-slate-100"
+              >
+                <option value="">すべて</option>
+                {artists.map((artist) => (
+                  <option key={artist.id} value={artist.id}>
+                    {artist.name}
+                  </option>
+                ))}
+                {artistFilter &&
+                  !artistNames.has(Number(artistFilter)) && (
+                    <option value={artistFilter}>
+                      不明 (#{artistFilter})
+                    </option>
+                  )}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={startCreate}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            >
+              登録
+            </button>
+          </div>
         </div>
 
         {initialMusic.length > 0 ? (
