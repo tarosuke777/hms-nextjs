@@ -17,6 +17,7 @@ interface MusicManagementTabsProps {
   initialArtists: ArtistData[];
   initialMusic: MusicData[];
   artists: ArtistOption[];
+  initialArtistFilter: string;
 }
 
 export default function MusicManagementTabs({
@@ -24,6 +25,7 @@ export default function MusicManagementTabs({
   initialArtists,
   initialMusic,
   artists,
+  initialArtistFilter,
 }: MusicManagementTabsProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -68,7 +70,11 @@ export default function MusicManagementTabs({
       {activeTab === 'artists' ? (
         <ArtistManagement initialArtists={initialArtists} />
       ) : (
-        <MusicManagement initialMusic={initialMusic} artists={artists} />
+        <MusicManagement
+          initialMusic={initialMusic}
+          artists={artists}
+          initialArtistFilter={initialArtistFilter}
+        />
       )}
     </div>
   );

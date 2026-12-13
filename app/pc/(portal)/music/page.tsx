@@ -7,12 +7,28 @@ import MusicManagementTabs, { type ManagementTab } from './MusicManagementTabs';
 export default async function PcMusicPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string | string[] }>;
+  searchParams: Promise<{
+    tab?: string | string[];
+    artistId?: string | string[];
+  }>;
 }) {
-  const { tab } = await searchParams;
+  const { tab, artistId: rawArtistId } = await searchParams;
   const initialTab: ManagementTab = tab === 'artists' ? 'artists' : 'music';
+  if (
+    rawArtistId !== undefined &&
+    (typeof rawArtistId !== 'string' ||
+      !/^[1-9]\d*$/.test(rawArtistId) ||
+      !Number.isSafeInteger(Number(rawArtistId)))
+  ) {
+    redirect('/pc/music');
+  }
+  const artistId = rawArtistId ? Number(rawArtistId) : undefined;
   const [musicResponse, artistsResponse] = await Promise.all([
-    bffFetch('/music'),
+    bffFetch(
+      artistId === undefined
+        ? '/music'
+        : `/music?artistId=${artistId}`,
+    ),
     bffFetch('/artists'),
   ]);
 
@@ -56,6 +72,9 @@ export default async function PcMusicPage({
         initialArtists={artists ?? []}
         initialMusic={music ?? []}
         artists={artists ?? []}
+        initialArtistFilter={
+          artistId === undefined ? '' : String(artistId)
+        }
       />
     </section>
   );
