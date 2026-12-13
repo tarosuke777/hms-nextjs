@@ -33,7 +33,7 @@ export default function PcDashboardPage() {
       <section aria-label="管理メニュー">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold">コンテンツ管理</h2>
-          <span className="text-xs text-slate-400">3 メニュー</span>
+          <span className="text-xs text-slate-400">4 メニュー</span>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {sections.map((section) => (
@@ -80,6 +80,27 @@ export default function PcDashboardPage() {
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
             >
               ユーザーを管理
+              <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+          <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-200 hover:shadow-md">
+            <div className="mb-6 flex items-start justify-between">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-lg font-semibold text-blue-700">
+                ♪
+              </span>
+              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-slate-500">
+                MUSIC
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold">音楽管理</h3>
+            <p className="mt-2 min-h-6 text-sm text-slate-500">
+              音楽とアーティストの関連を管理できます。
+            </p>
+            <Link
+              href="/pc/music"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+            >
+              音楽を管理
               <span aria-hidden="true">→</span>
             </Link>
           </article>
