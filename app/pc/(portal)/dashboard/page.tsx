@@ -2,10 +2,10 @@ import Link from 'next/link';
 
 const sections = [
   {
-    title: '本',
-    description: '登録した本の一覧を確認できます。',
+    title: '本・著者',
+    description: '本と著者の情報を管理できます。',
     href: '/pc/books',
-    label: '本を開く',
+    label: '本・著者を管理',
     badge: 'BOOKS',
   },
   {
