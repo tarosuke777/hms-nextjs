@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 
-const API_BASE_URL = process.env.HMS_SPRING_BOOT_URL || 'https://hms.home.arpa/api';
+const API_BASE_URL = process.env.HMS_SPRING_BOOT_URL || 'https://api.hms.home.arpa/api';
 
 export async function bffFetch(endpoint: string, options: RequestInit = {}) {
   const cookieStore = await cookies();
