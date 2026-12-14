@@ -9,7 +9,7 @@ export default async function DashboardPage() {
         <div className="rounded-xl bg-white p-5 shadow-sm space-y-3">
           <h2 className="text-sm font-bold text-slate-700">メニュー</h2>
           <p className="text-xs text-slate-500">
-            下のボトムバーから「本」「動画」「トレーニング」へ移動できます。
+            下のボトムバーから「本」「動画」「ゲーム動画」「トレーニング」へ移動できます。
           </p>
         </div>
 
