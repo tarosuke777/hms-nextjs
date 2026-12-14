@@ -85,6 +85,7 @@ export default function BottomNav() {
     { label: "ホーム", href: "/dashboard", icon: HomeIcon },
     { label: "本", href: "/books", icon: BookIcon },
     { label: "動画", href: "/movies", icon: MovieIcon },
+    { label: "ゲーム動画", href: "/game-videos", icon: MovieIcon },
     { label: "トレーニング", href: "/training", icon: DumbbellIcon },
   ];
 
