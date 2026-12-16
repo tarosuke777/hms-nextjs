@@ -14,6 +14,7 @@ const navigation = [
   { href: '/pc/trainings', label: 'トレーニング管理', icon: '運' },
   { href: '/pc/activity-logs', label: '活動ログ', icon: '記' },
   { href: '/pc/users', label: 'ユーザー管理', icon: '人' },
+  { href: '/pc/companies', label: '企業管理', icon: '社' },
 ] as const;
 
 export default function PortalLayout({
