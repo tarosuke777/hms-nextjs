@@ -7,6 +7,7 @@ import LogoutButton from '@/components/LogoutButton';
 
 const navigation = [
   { href: '/pc/dashboard', label: 'ダッシュボード', icon: '⌂' },
+  { href: '/pc/tasks', label: 'タスク管理', icon: '✓' },
   { href: '/pc/books', label: '本・著者管理', icon: '本' },
   { href: '/pc/movies', label: '動画の管理', icon: '動画' },
   { href: '/pc/game-videos', label: 'ゲーム動画', icon: '▶' },
