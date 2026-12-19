@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useLogin } from '@/hooks/useLogin';
+import { usePasskeyLogin } from '@/hooks/usePasskeyLogin';
 
 export default function PcLoginPage() {
   const {
@@ -13,6 +14,12 @@ export default function PcLoginPage() {
     loading,
     handleSubmit,
   } = useLogin('/pc/dashboard');
+  const {
+    errorMsg: passkeyErrorMsg,
+    loading: passkeyLoading,
+    handlePasskeyLogin,
+  } = usePasskeyLogin('/pc/dashboard');
+  const loginError = passkeyErrorMsg || errorMsg;
 
   return (
     <div className="grid min-h-screen bg-white md:grid-cols-2">
@@ -69,12 +76,12 @@ export default function PcLoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            {errorMsg && (
+            {(loginError) && (
               <div
                 role="alert"
                 className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
               >
-                {errorMsg}
+                {loginError}
               </div>
             )}
 
@@ -126,6 +133,17 @@ export default function PcLoginPage() {
               {loading ? 'ログイン中...' : 'ログイン'}
             </button>
           </form>
+
+          <div className="mt-5">
+            <button
+              type="button"
+              onClick={handlePasskeyLogin}
+              disabled={passkeyLoading || loading}
+              className="flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {passkeyLoading ? 'パスキーで確認中...' : 'パスキーでログイン'}
+            </button>
+          </div>
 
           <p className="mt-8 text-center text-sm text-slate-500">
             モバイル版をお使いの方は{' '}
