@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LogoutButton from '@/components/LogoutButton';
+import PasskeyRegistrationButton from '@/components/PasskeyRegistrationButton';
 
 const navigation = [
   { href: '/pc/dashboard', label: 'ダッシュボード', icon: '⌂' },
@@ -62,7 +63,10 @@ export default function PortalLayout({
         </nav>
 
         <div className="mt-auto border-t border-slate-100 pt-4">
+          <PasskeyRegistrationButton />
+          <div className="mt-3">
           <LogoutButton redirectTo="/pc/login" />
+          </div>
         </div>
       </aside>
 

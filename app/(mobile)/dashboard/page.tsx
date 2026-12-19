@@ -1,4 +1,5 @@
 import LogoutButton from '@/components/LogoutButton';
+import PasskeyRegistrationButton from '@/components/PasskeyRegistrationButton';
 
 export default async function DashboardPage() {
   return (
@@ -15,7 +16,8 @@ export default async function DashboardPage() {
 
         {/* 画面最下部のログアウトエリア */}
         <div className="pt-8 text-center">
-          <div className="inline-block">
+          <div className="mx-auto max-w-xs space-y-3">
+            <PasskeyRegistrationButton />
             <LogoutButton />
           </div>
         </div>

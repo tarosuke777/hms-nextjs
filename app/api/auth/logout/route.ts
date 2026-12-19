@@ -6,6 +6,7 @@ export async function POST() {
   
   // Cookie から access_token を削除
   cookieStore.delete('access_token');
+  cookieStore.delete('refresh_token');
   
   return NextResponse.json({ success: true });
 }

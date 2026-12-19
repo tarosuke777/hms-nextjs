@@ -1,6 +1,7 @@
 'use client';
 
 import { useLogin } from '@/hooks/useLogin';
+import { usePasskeyLogin } from '@/hooks/usePasskeyLogin';
 
 export default function LoginPage() {
   const {
@@ -12,6 +13,12 @@ export default function LoginPage() {
     loading,
     handleSubmit,
   } = useLogin('/dashboard');
+  const {
+    errorMsg: passkeyErrorMsg,
+    loading: passkeyLoading,
+    handlePasskeyLogin,
+  } = usePasskeyLogin('/dashboard');
+  const loginError = passkeyErrorMsg || errorMsg;
 
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-12 bg-slate-50">
@@ -32,9 +39,9 @@ export default function LoginPage() {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white px-6 py-8 shadow-sm ring-1 ring-slate-900/5 rounded-2xl">
           <form onSubmit={handleSubmit} className="space-y-5">
-            {errorMsg && (
+            {loginError && (
               <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200">
-                {errorMsg}
+                {loginError}
               </div>
             )}
 
@@ -74,6 +81,14 @@ export default function LoginPage() {
               {loading ? 'ログイン中...' : 'ログイン'}
             </button>
           </form>
+          <button
+            type="button"
+            onClick={handlePasskeyLogin}
+            disabled={passkeyLoading || loading}
+            className="mt-4 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {passkeyLoading ? 'パスキーで確認中...' : 'パスキーでログイン'}
+          </button>
         </div>
       </div>
     </div>

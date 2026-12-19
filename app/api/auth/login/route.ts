@@ -26,6 +26,13 @@ export async function POST(request: Request) {
     path: '/',
     maxAge: 60 * 60 * 24 * 30, // 個人利用向けに長め（30日）に設定可
   });
+  cookieStore.set('refresh_token', refreshToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 30,
+  });
 
   return NextResponse.json({ success: true });
 }
