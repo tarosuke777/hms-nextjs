@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AuthorManagement, { type AuthorData } from './AuthorManagement';
 import BookManagement, { type BookData } from './BookManagement';
+import BookReadingLogManagement from './BookReadingLogManagement';
+import type { BookReadingLogData } from './actions';
 
-export type ManagementTab = 'books' | 'authors';
+export type ManagementTab = 'books' | 'authors' | 'reading-logs';
 export interface BookFilters {
   genre: string;
   authorId: string;
@@ -17,6 +19,7 @@ interface BooksManagementTabsProps {
   initialBooks: BookData[];
   initialAuthors: AuthorData[];
   authors: AuthorData[];
+  initialReadingLogs: BookReadingLogData[];
   initialFilters: BookFilters;
 }
 
@@ -25,6 +28,7 @@ export default function BooksManagementTabs({
   initialBooks,
   initialAuthors,
   authors,
+  initialReadingLogs,
   initialFilters,
 }: BooksManagementTabsProps) {
   const router = useRouter();
@@ -32,10 +36,13 @@ export default function BooksManagementTabs({
 
   const selectTab = (tab: ManagementTab) => {
     setActiveTab(tab);
-    router.replace(
-      tab === 'authors' ? '/pc/books?tab=authors' : '/pc/books',
-      { scroll: false },
-    );
+    const href =
+      tab === 'authors'
+        ? '/pc/books?tab=authors'
+        : tab === 'reading-logs'
+          ? '/pc/books?tab=reading-logs'
+          : '/pc/books';
+    router.replace(href, { scroll: false });
   };
 
   return (
@@ -65,6 +72,18 @@ export default function BooksManagementTabs({
         >
           著者 ({initialAuthors.length})
         </button>
+        <button
+          type="button"
+          aria-pressed={activeTab === 'reading-logs'}
+          onClick={() => selectTab('reading-logs')}
+          className={`border-b-2 px-4 py-3 text-sm font-medium ${
+            activeTab === 'reading-logs'
+              ? 'border-blue-600 text-blue-700'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          読書履歴 ({initialReadingLogs.length})
+        </button>
       </div>
 
       {activeTab === 'books' ? (
@@ -73,8 +92,13 @@ export default function BooksManagementTabs({
           authors={authors}
           initialFilters={initialFilters}
         />
-      ) : (
+      ) : activeTab === 'authors' ? (
         <AuthorManagement initialAuthors={initialAuthors} />
+      ) : (
+        <BookReadingLogManagement
+          initialLogs={initialReadingLogs}
+          books={initialBooks}
+        />
       )}
     </div>
   );

@@ -28,8 +28,23 @@ export interface AuthorResponse {
   version: number;
 }
 
+export interface BookReadingLogData {
+  id: number;
+  bookId: number;
+  readDate: string;
+  memo: string | null;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: number;
+  updatedBy: number;
+  version: number;
+}
+
 type BookResult = { book: BookResponse } | { error: string };
 type AuthorResult = { author: AuthorResponse } | { error: string };
+type BookReadingLogResult =
+  | { readingLog: BookReadingLogData }
+  | { error: string };
 type DeleteResult = { success: true } | { error: string };
 
 type BookInput = {
@@ -39,6 +54,13 @@ type BookInput = {
   link?: string;
   note?: string;
   isAdult?: boolean;
+  version?: number;
+};
+
+type BookReadingLogInput = {
+  bookId: number;
+  readDate: string;
+  memo?: string;
   version?: number;
 };
 
@@ -52,6 +74,25 @@ function isValidId(id: number) {
 
 function isValidGenre(genre: number) {
   return [1, 2, 3, 4, 99].includes(genre);
+}
+
+function isValidDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
+function isValidBookReadingLogInput(
+  input: unknown,
+): input is BookReadingLogInput {
+  return (
+    isRecord(input) &&
+    typeof input.bookId === 'number' &&
+    isValidId(input.bookId) &&
+    typeof input.readDate === 'string' &&
+    isValidDate(input.readDate) &&
+    (input.memo === undefined || typeof input.memo === 'string')
+  );
 }
 
 function isValidBookInput(input: unknown): input is BookInput {
@@ -238,6 +279,91 @@ export async function deleteAuthor(id: number): Promise<DeleteResult> {
 
   const response = await bffFetch(`/authors/${id}`, { method: 'DELETE' });
   if (!response.ok) return { error: await getApiError(response, '著者') };
+
+  revalidatePath('/pc/books');
+  return { success: true };
+}
+
+export async function getBookReadingLog(
+  id: number,
+): Promise<BookReadingLogResult> {
+  if (!isValidId(id)) return { error: '読書履歴IDが不正です。' };
+
+  const response = await bffFetch(`/book-reading-logs/${id}`);
+  if (!response.ok) {
+    return { error: await getApiError(response, '読書履歴') };
+  }
+
+  return { readingLog: (await response.json()) as BookReadingLogData };
+}
+
+export async function createBookReadingLog(
+  input: unknown,
+): Promise<BookReadingLogResult> {
+  if (!isValidBookReadingLogInput(input)) {
+    return { error: '入力内容を確認してください。' };
+  }
+
+  const response = await bffFetch('/book-reading-logs', {
+    method: 'POST',
+    body: JSON.stringify({
+      bookId: input.bookId,
+      readDate: input.readDate,
+      ...(input.memo === undefined ? {} : { memo: input.memo }),
+    }),
+  });
+  if (!response.ok) {
+    return { error: await getApiError(response, '読書履歴') };
+  }
+
+  const readingLog = (await response.json()) as BookReadingLogData;
+  revalidatePath('/pc/books');
+  return { readingLog };
+}
+
+export async function updateBookReadingLog(
+  id: number,
+  input: unknown,
+): Promise<BookReadingLogResult> {
+  if (
+    !isValidId(id) ||
+    !isValidBookReadingLogInput(input) ||
+    typeof input.version !== 'number' ||
+    !Number.isSafeInteger(input.version) ||
+    input.version < 0
+  ) {
+    return { error: '入力内容を確認してください。' };
+  }
+
+  const response = await bffFetch(`/book-reading-logs/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      bookId: input.bookId,
+      readDate: input.readDate,
+      version: input.version,
+      ...(input.memo === undefined ? {} : { memo: input.memo }),
+    }),
+  });
+  if (!response.ok) {
+    return { error: await getApiError(response, '読書履歴') };
+  }
+
+  const readingLog = (await response.json()) as BookReadingLogData;
+  revalidatePath('/pc/books');
+  return { readingLog };
+}
+
+export async function deleteBookReadingLog(
+  id: number,
+): Promise<DeleteResult> {
+  if (!isValidId(id)) return { error: '読書履歴IDが不正です。' };
+
+  const response = await bffFetch(`/book-reading-logs/${id}`, {
+    method: 'DELETE',
+  });
+  if (!response.ok) {
+    return { error: await getApiError(response, '読書履歴') };
+  }
 
   revalidatePath('/pc/books');
   return { success: true };
