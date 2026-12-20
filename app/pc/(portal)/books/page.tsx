@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { bffFetch } from '@/lib/bff-client';
 import type { AuthorData } from './AuthorManagement';
 import type { BookData } from './BookManagement';
+import type { BookReadingLogData } from './actions';
 import BooksManagementTabs, { type ManagementTab } from './BooksManagementTabs';
 
 export default async function PcBooksPage({
@@ -16,7 +17,12 @@ export default async function PcBooksPage({
 }) {
   const { tab, genre: rawGenre, authorId: rawAuthorId, isAdult: rawIsAdult } =
     await searchParams;
-  const initialTab: ManagementTab = tab === 'authors' ? 'authors' : 'books';
+  const initialTab: ManagementTab =
+    tab === 'authors'
+      ? 'authors'
+      : tab === 'reading-logs'
+        ? 'reading-logs'
+        : 'books';
   const genre =
     typeof rawGenre === 'string' &&
     /^[1-9]\d*$/.test(rawGenre) &&
@@ -46,31 +52,41 @@ export default async function PcBooksPage({
   if (isAdult) filters.set('isAdult', isAdult);
   const filterQuery = filters.toString();
   const booksEndpoint = filterQuery ? `/books?${filterQuery}` : '/books';
-  const [booksResponse, authorsResponse] = await Promise.all([
+  const [booksResponse, authorsResponse, readingLogsResponse] = await Promise.all([
     bffFetch(booksEndpoint),
     bffFetch('/authors'),
+    initialTab === 'reading-logs'
+      ? bffFetch('/book-reading-logs')
+      : Promise.resolve(null),
   ]);
+  const responses = [
+    booksResponse,
+    authorsResponse,
+    ...(readingLogsResponse ? [readingLogsResponse] : []),
+  ];
 
-  if (booksResponse.status === 401 || authorsResponse.status === 401) {
+  if (responses.some((response) => response.status === 401)) {
     redirect('/pc/login');
   }
 
-  if (!booksResponse.ok || !authorsResponse.ok) {
-    const failedResponse = !booksResponse.ok ? booksResponse : authorsResponse;
+  const failedResponse = responses.find((response) => !response.ok);
+  if (failedResponse) {
     return (
       <section>
-        <h1 className="text-3xl font-semibold tracking-tight">本・著者管理</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">本・書籍管理</h1>
         <p role="alert" className="mt-3 text-red-700">
-          本または著者一覧を取得できませんでした (HTTP{' '}
-          {failedResponse.status})。
+          一覧を取得できませんでした (HTTP {failedResponse.status})。
         </p>
       </section>
     );
   }
 
-  const [books, authors] = await Promise.all([
+  const [books, authors, readingLogs] = await Promise.all([
     booksResponse.json() as Promise<BookData[] | null>,
     authorsResponse.json() as Promise<AuthorData[] | null>,
+    readingLogsResponse
+      ? (readingLogsResponse.json() as Promise<BookReadingLogData[] | null>)
+      : Promise.resolve([]),
   ]);
 
   return (
@@ -79,9 +95,9 @@ export default async function PcBooksPage({
         <p className="mb-2 text-sm font-medium text-blue-600">
           MANAGEMENT PORTAL
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">本・著者管理</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">本・書籍管理</h1>
         <p className="mt-2 text-sm text-slate-500">
-          本と著者の登録、参照、更新、削除を行います。
+          本・著者の管理と読書履歴の記録を行います。
         </p>
       </div>
       <BooksManagementTabs
@@ -89,6 +105,7 @@ export default async function PcBooksPage({
         initialBooks={books ?? []}
         initialAuthors={authors ?? []}
         authors={authors ?? []}
+        initialReadingLogs={readingLogs ?? []}
         initialFilters={{
           genre: genre ?? '',
           authorId: authorId ?? '',
