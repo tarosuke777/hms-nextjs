@@ -6,9 +6,18 @@ services:
     container_name: hms-nextjs
     environment:
       - HMS_SPRING_BOOT_URL=http://hms-go-api:8080/api
+      - SESSION_STORE_ADDR=valkey-bff:6379
+      - SESSION_STORE_PASSWORD_FILE=/run/secrets/valkey_password
+    secrets:
+      - valkey_password
     networks:
       - home_network
     restart: always
+
 networks:
   home_network:
     external: true
+
+secrets:
+  valkey_password:
+    file: C:\\dev\\secrets\\valkey_password.txt
