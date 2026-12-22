@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { deleteSession, SESSION_COOKIE } from '@/lib/session-store';
 
 export async function POST() {
   const cookieStore = await cookies();
   
-  // Cookie から access_token を削除
-  cookieStore.delete('access_token');
-  cookieStore.delete('refresh_token');
+  const sessionId = cookieStore.get(SESSION_COOKIE)?.value;
+  if (sessionId) await deleteSession(sessionId);
+  cookieStore.delete(SESSION_COOKIE);
   
   return NextResponse.json({ success: true });
 }

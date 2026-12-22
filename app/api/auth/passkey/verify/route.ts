@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
 import { bffFetch } from '@/lib/bff-client';
+import { createSession, SESSION_COOKIE, SESSION_TTL_SECONDS } from '@/lib/session-store';
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -17,22 +17,18 @@ export async function POST(request: Request) {
   }
 
   const { accessToken, refreshToken } = await res.json();
-  const cookieStore = await cookies();
-
-  cookieStore.set('access_token', accessToken, {
+  if (typeof accessToken !== 'string' || typeof refreshToken !== 'string') {
+    return NextResponse.json({ error: '認証応答が不正です' }, { status: 502 });
+  }
+  const sessionId = await createSession({ accessToken, refreshToken });
+  const response = NextResponse.json({ success: true });
+  response.cookies.set(SESSION_COOKIE, sessionId, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
-    maxAge: 60 * 60 * 24 * 30,
-  });
-  cookieStore.set('refresh_token', refreshToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 60 * 60 * 24 * 30,
+    maxAge: SESSION_TTL_SECONDS,
   });
 
-  return NextResponse.json({ success: true });
+  return response;
 }
