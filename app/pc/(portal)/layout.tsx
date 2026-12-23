@@ -15,6 +15,7 @@ const navigation = [
   { href: '/pc/music', label: '音楽管理', icon: '♪' },
   { href: '/pc/trainings', label: 'トレーニング管理', icon: '運' },
   { href: '/pc/activity-logs', label: '活動ログ', icon: '記' },
+  { href: '/pc/coding-logs', label: 'コーディング履歴', icon: '⌨' },
   { href: '/pc/users', label: 'ユーザー管理', icon: '人' },
   { href: '/pc/companies', label: '企業管理', icon: '社' },
 ] as const;
