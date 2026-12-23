@@ -11,7 +11,7 @@ export default async function PcCodingLogsPage() {
       <section>
         <h1 className="text-3xl font-semibold tracking-tight">コーディング履歴</h1>
         <p role="alert" className="mt-3 text-red-700">
-          Coding Logs を取得できませんでした (HTTP {response.status})。
+          コーディング履歴を取得できませんでした (HTTP {response.status})。
         </p>
       </section>
     );
