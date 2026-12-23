@@ -124,7 +124,7 @@ export default function CodingLogManagement({ initialLogs }: { initialLogs: Codi
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">Coding Logs 一覧</h2>
+            <h2 className="text-lg font-semibold">コーディング履歴一覧</h2>
             <p className="mt-1 text-sm text-slate-500">{initialLogs.length} 件</p>
           </div>
           <button type="button" disabled={detailLoading} onClick={startCreate} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">登録</button>
@@ -143,12 +143,12 @@ export default function CodingLogManagement({ initialLogs }: { initialLogs: Codi
               </tbody>
             </table>
           </div>
-        ) : <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">Coding Log はまだ登録されていません。</p>}
+        ) : <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">コーディング履歴はまだ登録されていません。</p>}
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-5 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">{creating ? 'Coding Log 登録' : editing ? 'Coding Log 更新' : '詳細'}</h2>
+          <h2 className="text-lg font-semibold">{creating ? 'コーディング履歴の登録' : editing ? 'コーディング履歴の更新' : '詳細'}</h2>
           {selected && !editing && !creating && <div className="flex gap-2">
             <button type="button" onClick={() => { setForm(selected); setEditing(true); setError(''); }} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">編集</button>
             <button type="button" disabled={pending} onClick={remove} className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50">削除</button>
@@ -171,7 +171,7 @@ export default function CodingLogManagement({ initialLogs }: { initialLogs: Codi
           <div><dt className="text-slate-500">最終更新日時</dt><dd className="mt-1">{new Date(selected.updatedAt).toLocaleString('ja-JP')}</dd></div>
         </dl> : <>
           {error && <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-          <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">{detailLoading ? '詳細を読み込み中...' : '一覧から Coding Log を選択してください。'}</p>
+          <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">{detailLoading ? '詳細を読み込み中...' : '一覧からコーディング履歴を選択してください。'}</p>
         </>}
       </section>
     </div>

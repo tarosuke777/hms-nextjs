@@ -9,7 +9,7 @@ export default async function PcCodingLogsPage() {
   if (!response.ok) {
     return (
       <section>
-        <h1 className="text-3xl font-semibold tracking-tight">Coding Logs</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">コーディング履歴</h1>
         <p role="alert" className="mt-3 text-red-700">
           Coding Logs を取得できませんでした (HTTP {response.status})。
         </p>
@@ -22,7 +22,7 @@ export default async function PcCodingLogsPage() {
     <section>
       <div className="mb-8">
         <p className="mb-2 text-sm font-medium text-blue-600">MANAGEMENT PORTAL</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Coding Logs</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">コーディング履歴</h1>
         <p className="mt-2 text-sm text-slate-500">
           解いた問題と日付、メモを記録できます。
         </p>
