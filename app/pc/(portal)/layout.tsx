@@ -18,6 +18,7 @@ const navigation = [
   { href: '/pc/coding-logs', label: 'コーディング履歴', icon: '⌨' },
   { href: '/pc/users', label: 'ユーザー管理', icon: '人' },
   { href: '/pc/companies', label: '企業管理', icon: '社' },
+  { href: '/pc/businesses', label: '事業管理', icon: '事' },
 ] as const;
 
 export default function PortalLayout({
