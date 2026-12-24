@@ -9,6 +9,7 @@ import PasskeyRegistrationButton from '@/components/PasskeyRegistrationButton';
 const navigation = [
   { href: '/pc/dashboard', label: 'ダッシュボード', icon: '⌂' },
   { href: '/pc/tasks', label: 'タスク管理', icon: '✓' },
+  { href: '/pc/diaries', label: '日報管理', icon: '日' },
   { href: '/pc/books', label: '本・書籍管理', icon: '本' },
   { href: '/pc/movies', label: '動画の管理', icon: '動画' },
   { href: '/pc/game-videos', label: 'ゲーム動画', icon: '▶' },
