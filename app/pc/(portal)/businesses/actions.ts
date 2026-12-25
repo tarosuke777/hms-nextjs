@@ -8,6 +8,8 @@ type BusinessInput = { name: string; genre: string; status: string; overview: st
 type BusinessResult = { business: BusinessData } | { error: string };
 type CanvasResult = { canvas: CanvasData | null } | { error: string };
 type DeleteResult = { success: true } | { error: string };
+const businessGenreValues = ['SYSTEM_DEV', 'MOBILE_APP', 'TECH_MEDIA', 'DEV_TOOL', 'SAAS_SERVICE', 'IT_CONSULTING', 'OTHER'] as const;
+const businessStatusValues = ['IDEA', 'VALIDATION', 'OPERATING', 'WITHDRAWN'] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -19,8 +21,8 @@ function isValidId(id: number) {
 
 function isBusinessInput(input: unknown): input is BusinessInput {
   return isRecord(input) && typeof input.name === 'string' && input.name.trim().length > 0 &&
-    typeof input.genre === 'string' && input.genre.trim().length > 0 &&
-    typeof input.status === 'string' && input.status.trim().length > 0 &&
+    typeof input.genre === 'string' && businessGenreValues.some((genre) => genre === input.genre) &&
+    typeof input.status === 'string' && businessStatusValues.some((status) => status === input.status) &&
     typeof input.overview === 'string';
 }
 
