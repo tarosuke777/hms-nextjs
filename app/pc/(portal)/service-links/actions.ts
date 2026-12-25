@@ -17,6 +17,12 @@ export interface ServiceLinkData {
 
 type ServiceLinkResult = { serviceLink: ServiceLinkData } | { error: string };
 type DeleteResult = { success: true } | { error: string };
+type ServiceLinkInput = {
+  title: string;
+  url: string;
+  description?: string;
+  version?: number;
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -43,7 +49,7 @@ async function getApiError(response: Response) {
   return `サービスリンクの操作に失敗しました (HTTP ${response.status})`;
 }
 
-function isValidInput(input: unknown, requireVersion: boolean) {
+function isValidInput(input: unknown, requireVersion: boolean): input is ServiceLinkInput {
   return (
     isRecord(input) &&
     typeof input.title === 'string' &&
