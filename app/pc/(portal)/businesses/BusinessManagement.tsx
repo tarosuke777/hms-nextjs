@@ -48,6 +48,30 @@ type BusinessForm = Pick<BusinessData, 'name' | 'genre' | 'status' | 'overview'>
 type CanvasForm = Pick<CanvasData, 'customerSegments' | 'valueProposition' | 'channels' | 'customerRelationships' | 'revenueStreams' | 'keyResources' | 'keyActivities' | 'keyPartners' | 'costStructure'>;
 
 const inputClass = 'mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500';
+const businessGenres = [
+  { value: 'SYSTEM_DEV', label: '受託・開発支援' },
+  { value: 'MOBILE_APP', label: 'スマホアプリ' },
+  { value: 'TECH_MEDIA', label: '技術メディア・アフィリエイト' },
+  { value: 'DEV_TOOL', label: '開発・業務効率化ツール' },
+  { value: 'SAAS_SERVICE', label: 'SaaS・Webサービス' },
+  { value: 'IT_CONSULTING', label: 'ITコンサル・技術支援' },
+  { value: 'OTHER', label: 'その他' },
+] as const;
+const businessStatuses = [
+  { value: 'IDEA', label: 'アイデア' },
+  { value: 'VALIDATION', label: '検証中' },
+  { value: 'OPERATING', label: '運用中' },
+  { value: 'WITHDRAWN', label: '撤退' },
+] as const;
+
+function businessGenreLabel(value: string) {
+  return businessGenres.find((genre) => genre.value === value)?.label ?? value;
+}
+
+function businessStatusLabel(value: string) {
+  return businessStatuses.find((status) => status.value === value)?.label ?? value;
+}
+
 const emptyBusiness: BusinessForm = { name: '', genre: '', status: '', overview: '' };
 const emptyCanvas: CanvasForm = {
   customerSegments: '', valueProposition: '', channels: '', customerRelationships: '',
@@ -230,7 +254,13 @@ export default function BusinessManagement({ initialBusinesses }: { initialBusin
 
   const field = (key: keyof BusinessForm, label: string, required = false) => (
     <label className="block text-sm font-medium text-slate-700">{label}
-      {key === 'overview' ? <textarea rows={3} required={required} value={businessForm[key]} onChange={(event) => setBusinessForm({ ...businessForm, [key]: event.target.value })} className={inputClass} /> :
+      {key === 'genre' ? <select required={required} value={businessForm.genre} onChange={(event) => setBusinessForm({ ...businessForm, genre: event.target.value })} className={inputClass}>
+        <option value="" disabled>ジャンルを選択してください</option>
+        {businessGenres.map((genre) => <option key={genre.value} value={genre.value}>{genre.label}</option>)}
+      </select> : key === 'status' ? <select required={required} value={businessForm.status} onChange={(event) => setBusinessForm({ ...businessForm, status: event.target.value })} className={inputClass}>
+        <option value="" disabled>ステータスを選択してください</option>
+        {businessStatuses.map((status) => <option key={status.value} value={status.value}>{status.label}</option>)}
+      </select> : key === 'overview' ? <textarea rows={3} required={required} value={businessForm[key]} onChange={(event) => setBusinessForm({ ...businessForm, [key]: event.target.value })} className={inputClass} /> :
         <input required={required} value={businessForm[key]} onChange={(event) => setBusinessForm({ ...businessForm, [key]: event.target.value })} className={inputClass} />}
     </label>
   );
@@ -257,7 +287,7 @@ export default function BusinessManagement({ initialBusinesses }: { initialBusin
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 text-xs text-slate-500"><tr><th className="px-3 py-2 font-medium">事業名</th><th className="px-3 py-2 font-medium">ジャンル</th><th className="px-3 py-2 font-medium">ステータス</th><th className="px-3 py-2 font-medium">操作</th></tr></thead>
           <tbody className="divide-y divide-slate-100">{initialBusinesses.map((business) => <tr key={business.id}>
-            <td className="px-3 py-3 font-medium text-slate-800">{business.name}</td><td className="px-3 py-3 text-slate-600">{business.genre}</td><td className="px-3 py-3 text-slate-600">{business.status}</td>
+            <td className="px-3 py-3 font-medium text-slate-800">{business.name}</td><td className="px-3 py-3 text-slate-600">{businessGenreLabel(business.genre)}</td><td className="px-3 py-3 text-slate-600">{businessStatusLabel(business.status)}</td>
             <td className="px-3 py-3"><button type="button" disabled={detailLoading} onClick={() => selectBusiness(business)} className="font-medium text-blue-600 hover:text-blue-800 disabled:opacity-50">詳細・キャンバス</button></td>
           </tr>)}</tbody>
         </table>
@@ -279,7 +309,7 @@ export default function BusinessManagement({ initialBusinesses }: { initialBusin
           <div><p className="text-sm text-slate-500">事業詳細</p><h2 className="text-xl font-semibold">{selected.name}</h2></div>
           <div className="flex gap-2"><button type="button" onClick={() => { setBusinessForm(businessFormFrom(selected)); setEditingBusiness(true); setEditingCanvas(false); setError(''); }} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">事業情報を編集</button><button type="button" disabled={pending} onClick={removeBusiness} className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50">事業を削除</button></div>
         </div>
-        <dl className="grid gap-4 text-sm md:grid-cols-3"><div><dt className="text-slate-500">ジャンル</dt><dd className="mt-1">{selected.genre}</dd></div><div><dt className="text-slate-500">ステータス</dt><dd className="mt-1">{selected.status}</dd></div><div className="md:col-span-3"><dt className="text-slate-500">事業概要</dt><dd className="mt-1 whitespace-pre-wrap">{selected.overview}</dd></div></dl>
+        <dl className="grid gap-4 text-sm md:grid-cols-3"><div><dt className="text-slate-500">ジャンル</dt><dd className="mt-1">{businessGenreLabel(selected.genre)}</dd></div><div><dt className="text-slate-500">ステータス</dt><dd className="mt-1">{businessStatusLabel(selected.status)}</dd></div><div className="md:col-span-3"><dt className="text-slate-500">事業概要</dt><dd className="mt-1 whitespace-pre-wrap">{selected.overview}</dd></div></dl>
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-6">
