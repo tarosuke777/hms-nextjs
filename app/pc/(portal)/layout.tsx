@@ -20,6 +20,7 @@ const navigation = [
   { href: '/pc/users', label: 'ユーザー管理', icon: '人' },
   { href: '/pc/companies', label: '企業管理', icon: '社' },
   { href: '/pc/businesses', label: '事業管理', icon: '事' },
+  { href: '/pc/service-links', label: 'サービスリンク管理', icon: '↗' },
 ] as const;
 
 export default function PortalLayout({
