@@ -10,8 +10,23 @@ export async function POST(request: Request) {
   });
 
   if (!res.ok) {
+    const body = await res.text();
+    let error = 'パスキー認証に失敗しました';
+    if (body) {
+      try {
+        const problem: unknown = JSON.parse(body);
+        if (typeof problem === 'object' && problem !== null) {
+          const detail = (problem as Record<string, unknown>).detail;
+          const title = (problem as Record<string, unknown>).title;
+          if (typeof detail === 'string') error = detail;
+          else if (typeof title === 'string') error = title;
+        }
+      } catch {
+        // Keep the generic message if the upstream response is not a problem document.
+      }
+    }
     return NextResponse.json(
-      { error: 'パスキー認証に失敗しました' },
+      { error },
       { status: res.status },
     );
   }
