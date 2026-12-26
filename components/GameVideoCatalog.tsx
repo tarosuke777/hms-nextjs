@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GameVideoEditForm from '@/components/GameVideoEditForm';
 
 export interface GameVideo {
   id: number;
@@ -8,6 +9,7 @@ export interface GameVideo {
   createdAt: string | null;
   updatedAt: string | null;
   videoUrl: string;
+  version: number;
 }
 
 export interface GameVideoPageData {
@@ -132,12 +134,22 @@ export default function GameVideoCatalog({
               className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             >
               <div className="p-4 pb-3">
-                <p className="text-xs font-medium text-blue-600">
-                  {video.title}
-                </p>
-                <h2 className="mt-1 text-base font-semibold text-slate-800">
-                  {video.name || video.fileName}
-                </h2>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-blue-600">
+                      {video.title}
+                    </p>
+                    <h2 className="mt-1 text-base font-semibold text-slate-800">
+                      {video.name || video.fileName}
+                    </h2>
+                  </div>
+                  <GameVideoEditForm
+                    id={video.id}
+                    title={video.title}
+                    name={video.name}
+                    version={video.version}
+                  />
+                </div>
                 <p className="mt-1 break-all text-xs text-slate-500">
                   {video.fileName}
                 </p>
