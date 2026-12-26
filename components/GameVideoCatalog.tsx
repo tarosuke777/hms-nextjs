@@ -67,33 +67,29 @@ export default function GameVideoCatalog({
       >
         <label className="block text-xs font-semibold text-slate-600">
           タイトル
-          <input
+          <select
             name="title"
-            type="search"
             defaultValue={title}
-            list="game-video-title-options"
-            className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
-          <datalist id="game-video-title-options">
+            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          >
+            <option value="">すべて</option>
             {titleOptions.map((option) => (
               <option key={option} value={option} />
             ))}
-          </datalist>
+          </select>
         </label>
         <label className="block text-xs font-semibold text-slate-600">
           動画名
-          <input
+          <select
             name="name"
-            type="search"
             defaultValue={name}
-            list="game-video-name-options"
-            className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
-          <datalist id="game-video-name-options">
+            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          >
+            <option value="">すべて</option>
             {nameOptions.map((option) => (
               <option key={option} value={option} />
             ))}
-          </datalist>
+          </select>
         </label>
         <div className="flex items-end gap-2">
           <button
