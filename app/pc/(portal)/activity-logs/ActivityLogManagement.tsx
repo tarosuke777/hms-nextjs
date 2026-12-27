@@ -471,7 +471,10 @@ export default function ActivityLogManagement({
                       className="block aspect-video w-full bg-black object-contain"
                       aria-label={`${previewVideo.title} ${previewVideo.name ?? previewVideo.fileName}`}
                     >
-                      <source src={previewVideo.videoUrl} type="video/mp4" />
+                      <source
+                        src={`/media/videos/${encodeURIComponent(previewVideo.fileName)}`}
+                        type="video/mp4"
+                      />
                       このブラウザーは動画再生に対応していません。
                     </video>
                   </>
