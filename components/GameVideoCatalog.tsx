@@ -161,7 +161,10 @@ export default function GameVideoCatalog({
                 className="block aspect-video w-full bg-black object-contain"
                 aria-label={`${video.title} ${video.name ?? video.fileName}`}
               >
-                <source src={video.videoUrl} type="video/mp4" />
+                <source
+                  src={`/media/videos/${encodeURIComponent(video.fileName)}`}
+                  type="video/mp4"
+                />
                 このブラウザーは動画再生に対応していません。
               </video>
               <div className="px-4 py-3 text-xs text-slate-500">
