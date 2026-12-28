@@ -82,7 +82,7 @@ export default function ImageManagement({
         }
         const formData = new FormData();
         formData.append('myImage', selectedFile);
-        const uploadResponse = await fetch('/media/images', {
+        const uploadResponse = await fetch('/media/images/', {
           method: 'POST',
           body: formData,
         });
