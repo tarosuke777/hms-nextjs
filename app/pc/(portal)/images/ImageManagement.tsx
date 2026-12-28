@@ -130,7 +130,7 @@ export default function ImageManagement({
               <button
                 key={image.id}
                 type="button"
-                onClick={() => { setSelected(image); setIsCreating(false); setIsEditing(false); setError(''); setExpandedImage(image); }}
+                onClick={() => { setSelected(image); setIsCreating(false); setIsEditing(false); setError(''); }}
                 className={`overflow-hidden rounded-lg border text-left transition hover:border-blue-400 ${selected?.id === image.id ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'}`}
               >
                 <img
