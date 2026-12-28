@@ -30,7 +30,7 @@ export default function ImageManagement({
   const [selected, setSelected] = useState<ImageData | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [fileName, setFileName] = useState('');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [name, setName] = useState('');
   const [genre, setGenre] = useState('');
   const [error, setError] = useState('');
@@ -41,7 +41,7 @@ export default function ImageManagement({
     setSelected(null);
     setIsCreating(true);
     setIsEditing(false);
-    setFileName('');
+    setSelectedFile(null);
     setName('');
     setGenre('');
     setError('');
@@ -60,11 +60,32 @@ export default function ImageManagement({
     setPending(true);
     setError('');
     try {
-      const result = isCreating
-        ? await createImage({ fileName, name, genre })
-        : selected
-          ? await updateImage(selected.id, { name, genre, version: selected.version })
-          : null;
+      let result;
+      if (isCreating) {
+        if (!selectedFile) {
+          setError('画像ファイルを選択してください。');
+          return;
+        }
+        const formData = new FormData();
+        formData.append('myImage', selectedFile);
+        const uploadResponse = await fetch('/media/images', {
+          method: 'POST',
+          body: formData,
+        });
+        if (!uploadResponse.ok) {
+          const detail = (await uploadResponse.text()).trim();
+          throw new Error(detail || `画像アップロードに失敗しました (HTTP ${uploadResponse.status})`);
+        }
+        const uploadedFileName = (await uploadResponse.text()).trim();
+        if (!uploadedFileName) {
+          throw new Error('画像アップロード先からファイル名が返りませんでした。');
+        }
+        result = await createImage({ fileName: uploadedFileName, name, genre });
+      } else if (selected) {
+        result = await updateImage(selected.id, { name, genre, version: selected.version });
+      } else {
+        return;
+      }
       if (!result) return;
       if ('error' in result) {
         setError(result.error);
@@ -164,9 +185,9 @@ export default function ImageManagement({
             {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
             {isCreating && (
               <label className="block text-sm font-medium text-slate-700">
-                ファイル名
-                <input required maxLength={255} value={fileName} onChange={(event) => setFileName(event.target.value)} placeholder="image.jpg" className={inputClass} />
-                <span className="mt-1 block text-xs font-normal text-slate-500">画像ファイル自体は登録済みのものを指定してください。</span>
+                画像ファイル
+                <input required type="file" accept="image/*" onChange={(event) => setSelectedFile(event.target.files?.[0] ?? null)} className={inputClass} />
+                <span className="mt-1 block text-xs font-normal text-slate-500">選択したファイルをアップロードして登録します。</span>
               </label>
             )}
             <label className="block text-sm font-medium text-slate-700">
@@ -183,7 +204,7 @@ export default function ImageManagement({
             </label>
             <div className="flex gap-2 pt-2">
               <button type="submit" disabled={pending} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">{pending ? '保存中...' : '保存'}</button>
-              <button type="button" onClick={() => { setIsCreating(false); setIsEditing(false); setError(''); }} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">キャンセル</button>
+              <button type="button" onClick={() => { setIsCreating(false); setIsEditing(false); setSelectedFile(null); setError(''); }} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">キャンセル</button>
             </div>
           </form>
         ) : selected ? (
