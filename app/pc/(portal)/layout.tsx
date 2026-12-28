@@ -27,6 +27,7 @@ const navigation = [
     items: [
       { href: '/pc/books', label: '本・書籍管理', icon: '本' },
       { href: '/pc/movies', label: '動画の管理', icon: '動画' },
+      { href: '/pc/images', label: '画像管理', icon: '▧' },
       { href: '/pc/game-videos', label: 'ゲーム動画', icon: '▶' },
       { href: '/pc/music', label: '音楽管理', icon: '♪' },
     ],
