@@ -194,7 +194,7 @@ export default function MusicManagement({
   const isDetailOpen = isCreating || isEditing || selectedMusic !== null || detailLoading || Boolean(error);
 
   return (
-    <div className={`grid gap-6 transition-[grid-template-columns] duration-300 ease-in-out ${isDetailOpen ? 'grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]' : 'grid-cols-[minmax(0,1fr)_minmax(0,0fr)]'}`}>
+    <div className={`grid grid-cols-1 gap-6 transition-[grid-template-columns] duration-300 ease-in-out ${isDetailOpen ? 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]' : 'xl:grid-cols-[minmax(0,1fr)_minmax(0,0fr)]'}`}>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
