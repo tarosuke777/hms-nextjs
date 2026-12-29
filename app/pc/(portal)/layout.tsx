@@ -93,6 +93,14 @@ export default function PortalLayout({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <aside
+        onMouseEnter={() => {
+          setCollapsed(false);
+          setFlyoutGroup(undefined);
+        }}
+        onMouseLeave={() => {
+          setCollapsed(true);
+          setFlyoutGroup(undefined);
+        }}
         onClick={(event) => {
           if ((event.target as HTMLElement).closest('a, button')) return;
           setCollapsed((value) => !value);
