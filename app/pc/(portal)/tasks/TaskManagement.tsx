@@ -200,8 +200,10 @@ export default function TaskManagement({
     }
   };
 
+  const isDetailOpen = isCreating || isEditing || selectedTask !== null || detailLoading || Boolean(error);
+
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(20rem,0.7fr)]">
+    <div className={`grid gap-6 transition-[grid-template-columns] duration-300 ease-in-out grid-cols-1 ${isDetailOpen ? 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]' : 'xl:grid-cols-[minmax(0,1fr)_minmax(0,0fr)]'}`}>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -312,7 +314,8 @@ export default function TaskManagement({
         )}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div inert={!isDetailOpen} className={`sticky top-4 self-start min-w-0 overflow-hidden transition-[opacity,transform] duration-300 ease-in-out ${isDetailOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0 max-xl:hidden'}`}>
+        <section className="min-w-[20rem] rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">
             {isCreating ? 'タスク登録' : isEditing ? 'タスク更新' : '詳細'}
@@ -336,7 +339,8 @@ export default function TaskManagement({
               </button>
             </div>
           )}
-        </div>
+
+            <button type="button" onClick={() => { setSelectedTask(null); setIsCreating(false); setIsEditing(false); setError(''); } } className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">閉じる</button></div>
 
         {isCreating || isEditing ? (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -506,6 +510,7 @@ export default function TaskManagement({
           </>
         )}
       </section>
+      </div>
     </div>
   );
 }
