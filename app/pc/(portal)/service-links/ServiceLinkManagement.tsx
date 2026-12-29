@@ -152,8 +152,10 @@ export default function ServiceLinkManagement({
     }
   };
 
+  const isDetailOpen = isCreating || isEditing || selectedServiceLink !== null || detailLoading || Boolean(error);
+
   return (
-    <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)] gap-6">
+    <div className={`grid gap-6 transition-[grid-template-columns] duration-300 ease-in-out ${isDetailOpen ? 'grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]' : 'grid-cols-[minmax(0,1fr)_minmax(0,0fr)]'}`}>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
@@ -218,7 +220,8 @@ export default function ServiceLinkManagement({
         )}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div inert={!isDetailOpen} className={`sticky top-4 self-start min-w-0 overflow-hidden transition-[opacity,transform] duration-300 ease-in-out ${isDetailOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0 max-xl:hidden'}`}>
+        <section className="min-w-[18rem] rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-lg font-semibold">
             {isCreating ? 'サービスリンク登録' : isEditing ? 'サービスリンク更新' : 'サービスリンク詳細'}
@@ -238,7 +241,8 @@ export default function ServiceLinkManagement({
               >削除</button>
             </div>
           )}
-        </div>
+
+            <button type="button" onClick={() => { setSelectedServiceLink(null); setIsCreating(false); setIsEditing(false); setError(''); } } className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">閉じる</button></div>
         {isCreating || isEditing ? (
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
@@ -283,6 +287,7 @@ export default function ServiceLinkManagement({
           </>
         )}
       </section>
+      </div>
     </div>
   );
 }

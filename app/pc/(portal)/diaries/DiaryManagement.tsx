@@ -147,8 +147,10 @@ export default function DiaryManagement({ initialDiaries }: { initialDiaries: Di
     </label>
   );
 
+  const isDetailOpen = creating || editing || selected !== null || detailLoading || Boolean(error);
+
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(20rem,0.7fr)]">
+    <div className={`grid gap-6 transition-[grid-template-columns] duration-300 ease-in-out grid-cols-1 ${isDetailOpen ? 'xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]' : 'xl:grid-cols-[minmax(0,1fr)_minmax(0,0fr)]'}`}>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div><h2 className="text-lg font-semibold">日報一覧</h2><p className="mt-1 text-sm text-slate-500">{initialDiaries.length} 件</p></div>
@@ -167,14 +169,16 @@ export default function DiaryManagement({ initialDiaries }: { initialDiaries: Di
         </div> : <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">日報はまだ登録されていません。</p>}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div inert={!isDetailOpen} className={`sticky top-4 self-start min-w-0 overflow-hidden transition-[opacity,transform] duration-300 ease-in-out ${isDetailOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0 max-xl:hidden'}`}>
+        <section className="min-w-[20rem] rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">{creating ? '日報の登録' : editing ? '日報の更新' : '詳細'}</h2>
           {selected && !editing && !creating && <div className="flex gap-2">
             <button type="button" onClick={() => { setForm(formFromDiary(selected)); setEditing(true); setError(''); }} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">編集</button>
             <button type="button" disabled={pending} onClick={remove} className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50">削除</button>
           </div>}
-        </div>
+
+            <button type="button" onClick={() => { setSelected(null); setCreating(false); setEditing(false); setError(''); } } className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">閉じる</button></div>
         {creating || editing ? <form onSubmit={submit} className="space-y-4">
           {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
           <label className="block text-sm font-medium text-slate-700">日付<input type="date" required value={form.diaryDate} onChange={(event) => setForm({ ...form, diaryDate: event.target.value })} className={inputClass} /></label>
@@ -202,6 +206,7 @@ export default function DiaryManagement({ initialDiaries }: { initialDiaries: Di
           <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">{detailLoading ? '詳細を読み込み中...' : '一覧から日報を選択してください。'}</p>
         </>}
       </section>
+      </div>
     </div>
   );
 }
