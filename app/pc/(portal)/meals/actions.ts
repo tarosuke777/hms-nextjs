@@ -20,10 +20,8 @@ export interface FoodData {
 export interface MealLogData {
   id: number;
   eatenDate: string;
-  eatenAt: string | null;
-  mealType: string | null;
+  mealType: 'breakfast' | 'lunch' | 'dinner' | 'snack' | null;
   foodId: number;
-  isEstimated: boolean;
   note: string | null;
   createdAt: string;
   updatedAt: string;
@@ -35,8 +33,7 @@ export interface MealLogData {
 type Result<T> = { value: T } | { error: string };
 type DeleteResult = { success: true } | { error: string };
 type FoodInput = Pick<FoodData, 'name' | 'caloriesKcal' | 'proteinG' | 'fatG' | 'carbsG'> & { version?: number };
-type MealInput = Pick<MealLogData, 'eatenDate' | 'foodId' | 'isEstimated'> & {
-  eatenAt?: string;
+type MealInput = Pick<MealLogData, 'eatenDate' | 'foodId'> & {
   mealType?: string;
   note?: string;
   version?: number;
@@ -65,8 +62,7 @@ function validFood(input: unknown): input is FoodInput {
 
 function validMeal(input: unknown): input is MealInput {
   return isRecord(input) && typeof input.eatenDate === 'string' && validDate(input.eatenDate) &&
-    typeof input.foodId === 'number' && validId(input.foodId) && typeof input.isEstimated === 'boolean' &&
-    (input.eatenAt === undefined || (typeof input.eatenAt === 'string' && !Number.isNaN(Date.parse(input.eatenAt)))) &&
+    typeof input.foodId === 'number' && validId(input.foodId) &&
     (input.mealType === undefined || typeof input.mealType === 'string') &&
     (input.note === undefined || typeof input.note === 'string');
 }
@@ -124,7 +120,7 @@ export async function getMealLog(id: number): Promise<Result<MealLogData>> {
 
 export async function createMealLog(input: unknown): Promise<Result<MealLogData>> {
   if (!validMeal(input)) return { error: '入力内容を確認してください。' };
-  const response = await bffFetch('/meal-logs', { method: 'POST', body: JSON.stringify({ eatenDate: input.eatenDate, foodId: input.foodId, isEstimated: input.isEstimated, ...(input.eatenAt ? { eatenAt: input.eatenAt } : {}), ...(input.mealType?.trim() ? { mealType: input.mealType.trim() } : {}), ...(input.note?.trim() ? { note: input.note.trim() } : {}) }) });
+  const response = await bffFetch('/meal-logs', { method: 'POST', body: JSON.stringify({ eatenDate: input.eatenDate, foodId: input.foodId, ...(input.mealType?.trim() ? { mealType: input.mealType.trim() } : {}), ...(input.note?.trim() ? { note: input.note.trim() } : {}) }) });
   if (!response.ok) return { error: await apiError(response, '食事履歴') };
   const value = await response.json() as MealLogData;
   revalidatePath('/pc/meals');
@@ -133,7 +129,7 @@ export async function createMealLog(input: unknown): Promise<Result<MealLogData>
 
 export async function updateMealLog(id: number, input: unknown): Promise<Result<MealLogData>> {
   if (!validId(id) || !validMeal(input) || !isRecord(input) || typeof input.version !== 'number' || !Number.isSafeInteger(input.version) || input.version < 0) return { error: '入力内容を確認してください。' };
-  const response = await bffFetch(`/meal-logs/${id}`, { method: 'PUT', body: JSON.stringify({ eatenDate: input.eatenDate, foodId: input.foodId, isEstimated: input.isEstimated, version: input.version, ...(input.eatenAt ? { eatenAt: input.eatenAt } : {}), ...(input.mealType?.trim() ? { mealType: input.mealType.trim() } : {}), ...(input.note?.trim() ? { note: input.note.trim() } : {}) }) });
+  const response = await bffFetch(`/meal-logs/${id}`, { method: 'PUT', body: JSON.stringify({ eatenDate: input.eatenDate, foodId: input.foodId, version: input.version, ...(input.mealType?.trim() ? { mealType: input.mealType.trim() } : {}), ...(input.note?.trim() ? { note: input.note.trim() } : {}) }) });
   if (!response.ok) return { error: await apiError(response, '食事履歴') };
   const value = await response.json() as MealLogData;
   revalidatePath('/pc/meals');
