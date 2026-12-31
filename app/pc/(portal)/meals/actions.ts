@@ -30,6 +30,14 @@ export interface MealLogData {
   version: number;
 }
 
+export interface DailyNutritionSummaryData {
+  eatenDate: string;
+  caloriesKcal: number;
+  proteinG: number;
+  fatG: number;
+  carbsG: number;
+}
+
 type Result<T> = { value: T } | { error: string };
 type DeleteResult = { success: true } | { error: string };
 type FoodInput = Pick<FoodData, 'name' | 'caloriesKcal' | 'proteinG' | 'fatG' | 'carbsG'> & { version?: number };
@@ -142,4 +150,23 @@ export async function deleteMealLog(id: number): Promise<DeleteResult> {
   if (!response.ok) return { error: await apiError(response, '食事履歴') };
   revalidatePath('/pc/meals');
   return { success: true };
+}
+
+export async function getMealLogDailySummary(input?: unknown): Promise<Result<DailyNutritionSummaryData[]>> {
+  const params = new URLSearchParams();
+  if (input !== undefined) {
+    if (!isRecord(input)) return { error: '期間指定を確認してください。' };
+    const startDate = typeof input.startDate === 'string' ? input.startDate.trim() : '';
+    const endDate = typeof input.endDate === 'string' ? input.endDate.trim() : '';
+    if (startDate && !validDate(startDate)) return { error: '開始日の形式が不正です。' };
+    if (endDate && !validDate(endDate)) return { error: '終了日の形式が不正です。' };
+    if (startDate && endDate && startDate > endDate) return { error: '開始日は終了日以前の日付を指定してください。' };
+    if (startDate) params.set('startDate', startDate);
+    if (endDate) params.set('endDate', endDate);
+  }
+  const query = params.toString();
+  const response = await bffFetch(`/meal-logs/daily-summary${query ? `?${query}` : ''}`);
+  if (!response.ok) return { error: await apiError(response, '日別集計') };
+  const value = (await response.json() as DailyNutritionSummaryData[] | null) ?? [];
+  return { value };
 }
