@@ -17,6 +17,7 @@ const navigation = [
       { href: '/pc/diaries', label: '日報管理', icon: '日' },
       { href: '/pc/trainings', label: 'トレーニング管理', icon: '運' },
       { href: '/pc/meals', label: '食事管理', icon: '食' },
+      { href: '/pc/times', label: '時間管理', icon: '時' },
       { href: '/pc/activity-logs', label: '活動ログ', icon: '記' },
       { href: '/pc/coding-logs', label: 'コーディング履歴', icon: '⌨' },
     ],
