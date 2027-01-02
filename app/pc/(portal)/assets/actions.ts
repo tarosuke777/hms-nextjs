@@ -30,6 +30,13 @@ export interface MonthlyAssetLogData {
   version: number;
 }
 
+export interface MonthlyAssetSummaryData {
+  targetMonth: string;
+  totalAmount: number;
+  savingAmount: number;
+  investmentAmount: number;
+}
+
 type Result<T> = { value: T } | { error: string };
 type DeleteResult = { success: true } | { error: string };
 type AssetItemInput = Pick<AssetItemData, 'category' | 'name'> & {
@@ -239,4 +246,31 @@ export async function deleteMonthlyAssetLog(id: number): Promise<DeleteResult> {
   if (!response.ok) return { error: await apiError(response, '月次資産ログ') };
   revalidatePath('/pc/assets');
   return { success: true };
+}
+
+export async function getMonthlyAssetLogSummary(
+  input?: unknown,
+): Promise<Result<MonthlyAssetSummaryData[]>> {
+  const params = new URLSearchParams();
+  if (input !== undefined) {
+    if (!isRecord(input)) return { error: '期間指定を確認してください。' };
+    const startMonth = typeof input.startMonth === 'string' ? input.startMonth.trim() : '';
+    const endMonth = typeof input.endMonth === 'string' ? input.endMonth.trim() : '';
+    if (startMonth && !validTargetMonth(startMonth)) {
+      return { error: '開始月の形式が不正です。' };
+    }
+    if (endMonth && !validTargetMonth(endMonth)) {
+      return { error: '終了月の形式が不正です。' };
+    }
+    if (startMonth && endMonth && startMonth > endMonth) {
+      return { error: '開始月は終了月以前の月を指定してください。' };
+    }
+    if (startMonth) params.set('startMonth', startMonth);
+    if (endMonth) params.set('endMonth', endMonth);
+  }
+  const query = params.toString();
+  const response = await bffFetch(`/monthly-asset-logs/monthly-summary${query ? `?${query}` : ''}`);
+  if (!response.ok) return { error: await apiError(response, '月次集計') };
+  const value = ((await response.json()) as MonthlyAssetSummaryData[] | null) ?? [];
+  return { value };
 }
