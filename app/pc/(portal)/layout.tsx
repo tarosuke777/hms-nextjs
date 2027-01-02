@@ -19,6 +19,7 @@ const navigation = [
       { href: '/pc/meals', label: '食事管理', icon: '食' },
       { href: '/pc/times', label: '時間管理', icon: '時' },
       { href: '/pc/assets', label: '資産管理', icon: '¥' },
+      { href: '/pc/memory-notes', label: 'メモリノート管理', icon: 'メ' },
       { href: '/pc/activity-logs', label: '活動ログ', icon: '記' },
       { href: '/pc/coding-logs', label: 'コーディング履歴', icon: '⌨' },
     ],
